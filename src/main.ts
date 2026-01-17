@@ -9,11 +9,19 @@ const bootstrap = async () => {
 
   app.setGlobalPrefix('api');
 
+  const corsOrigin = process.env.CORS_ORIGIN || '*';
+  console.log('--- DEBUG INFO ---');
+  console.log('PORT:', process.env.PORT);
+  console.log('NODE_ENV:', process.env.NODE_ENV);
+  console.log('CORS_ORIGIN:', corsOrigin);
+  console.log('------------------');
+
   // Дозволяємо CORS для фронтенду
   app.enableCors({
-    origin: process.env.CORS_ORIGIN || '*',
-    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+    origin: corsOrigin === '*' ? true : corsOrigin.split(','),
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
     credentials: true,
+    allowedHeaders: 'Content-Type,Accept,Authorization',
   });
 
   // Налаштування для роботи за проксі (Railway)
