@@ -8,7 +8,17 @@ const bootstrap = async () => {
   const app = await NestFactory.create(AppModule);
 
   app.setGlobalPrefix('api');
-  app.enableCors();
+
+  // Дозволяємо CORS для фронтенду
+  app.enableCors({
+    origin: process.env.CORS_ORIGIN || '*',
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+    credentials: true,
+  });
+
+  // Налаштування для роботи за проксі (Railway)
+  const server = app.getHttpAdapter().getInstance();
+  server.set('trust proxy', 1);
 
   app.useGlobalFilters(new HttpExceptionFilter());
 
